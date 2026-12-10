@@ -4,7 +4,7 @@
   "description": "Modern water movement for Minecraft 1.7.10: swimming, crawling, bubble columns, water fog, colors, and air meter changes.",
   "version": "${modVersion}",
   "mcversion": "${minecraftVersion}",
-  "url": "https://github.com/MarryBye/aquaacrobatics-1.7.10-gmrs",
+  "url": "https://github.com/MarryBye/AquaAcrobatics-1.7.10-GMRS",
   "authorList": ["embeddedt", "MarryBye"],
   "credits": "Backport of Aqua Acrobatics by Fuzs.",
   "requiredMods": ["gtnhlib", "hodgepodge", "angelica", "lwjgl3ify"],
