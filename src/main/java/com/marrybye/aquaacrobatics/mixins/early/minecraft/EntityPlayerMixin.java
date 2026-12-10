@@ -13,7 +13,6 @@ import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.PlayerCapabilities;
-import net.minecraft.potion.Potion;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
@@ -26,7 +25,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.google.common.collect.ImmutableMap;
 import com.marrybye.aquaacrobatics.client.entity.IPlayerSPSwimming;
 import com.marrybye.aquaacrobatics.config.ConfigHandler;
 import com.marrybye.aquaacrobatics.entity.EntitySize;
@@ -36,11 +37,9 @@ import com.marrybye.aquaacrobatics.integration.IntegrationManager;
 import com.marrybye.aquaacrobatics.integration.efr.EFRIntegration;
 import com.marrybye.aquaacrobatics.integration.morph.MorphIntegration;
 import com.marrybye.aquaacrobatics.util.math.MathHelperNew;
-import com.google.common.collect.ImmutableMap;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @SuppressWarnings({ "unused", "ConstantConditions" })
 @Mixin(EntityPlayer.class)
@@ -426,12 +425,12 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
             } else if (this.isActuallySneaking() && !this.capabilities.isFlying
                 && (this.onGround || !this.isInWater())
                 && !this.isOnLadder()) {
-                pose = Pose.CROUCHING;
-            } else {
-                if (this.isPoseClear(Pose.STANDING)) {
-                    pose = Pose.STANDING;
+                    pose = Pose.CROUCHING;
+                } else {
+                    if (this.isPoseClear(Pose.STANDING)) {
+                        pose = Pose.STANDING;
+                    }
                 }
-            }
 
             Pose finalPose;
             if (!this.noClip && !this.isRiding() && this.isResizingAllowed() && !this.isPoseClear(pose)) {
@@ -491,7 +490,6 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
         return this instanceof IPlayerSPSwimming;
     }
 
-
     private void updateEyeHeight() {
 
         if (this.eyeHeight != this.previousEyeHeight) {
@@ -514,12 +512,11 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
 
     @Override
     public boolean getShouldBeDead() {
-        //return this.isDead;
-        //illegal stance
+        // return this.isDead;
+        // illegal stance
         return this.deathTime > 0;
-        //should work because we aren't calling pre death
+        // should work because we aren't calling pre death
     } // are we deadass
-
 
     @Override
     public boolean isSwimming() {

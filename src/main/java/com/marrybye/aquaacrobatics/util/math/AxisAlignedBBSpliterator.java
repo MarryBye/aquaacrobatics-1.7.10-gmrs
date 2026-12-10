@@ -16,8 +16,8 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-import com.marrybye.aquaacrobatics.util.BlockPos;
 import com.google.common.collect.Lists;
+import com.marrybye.aquaacrobatics.util.BlockPos;
 
 public class AxisAlignedBBSpliterator extends Spliterators.AbstractSpliterator<AxisAlignedBB> {
 

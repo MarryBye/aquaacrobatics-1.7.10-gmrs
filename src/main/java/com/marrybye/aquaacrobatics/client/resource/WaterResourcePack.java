@@ -9,8 +9,8 @@ import javax.annotation.Nonnull;
 
 import net.minecraft.client.resources.AbstractResourcePack;
 
-import com.marrybye.aquaacrobatics.AquaAcrobatics;
 import com.google.common.collect.ImmutableSet;
+import com.marrybye.aquaacrobatics.AquaAcrobatics;
 
 public class WaterResourcePack extends AbstractResourcePack {
 

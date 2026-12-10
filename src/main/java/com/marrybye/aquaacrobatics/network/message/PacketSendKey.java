@@ -1,6 +1,5 @@
 package com.marrybye.aquaacrobatics.network.message;
 
-import com.marrybye.aquaacrobatics.entity.Pose;
 import net.minecraft.entity.player.EntityPlayerMP;
 
 import com.marrybye.aquaacrobatics.entity.player.IPlayerResizeable;

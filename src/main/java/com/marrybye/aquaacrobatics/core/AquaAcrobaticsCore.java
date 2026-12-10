@@ -7,9 +7,9 @@ import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import com.gtnewhorizon.gtnhmixins.IEarlyMixinLoader;
 import com.marrybye.aquaacrobatics.AquaAcrobatics;
 import com.marrybye.aquaacrobatics.mixinplugin.Mixins;
-import com.gtnewhorizon.gtnhmixins.IEarlyMixinLoader;
 
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 

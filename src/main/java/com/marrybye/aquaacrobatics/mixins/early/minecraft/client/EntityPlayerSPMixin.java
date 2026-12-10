@@ -40,8 +40,7 @@ import com.mojang.authlib.GameProfile;
 @Mixin(EntityPlayerSP.class)
 public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implements IPlayerSPSwimming {
 
-    private static final boolean BETTER_SPRINTING_LOADED =
-        cpw.mods.fml.common.Loader.isModLoaded("bettersprinting");
+    private static final boolean BETTER_SPRINTING_LOADED = cpw.mods.fml.common.Loader.isModLoaded("bettersprinting");
 
     @Shadow
     protected Minecraft mc;
@@ -267,7 +266,12 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
         return false;
     }
 
-    @Inject(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/MovementInput;updatePlayerMoveState()V", shift = At.Shift.AFTER))
+    @Inject(
+        method = "onLivingUpdate",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/util/MovementInput;updatePlayerMoveState()V",
+            shift = At.Shift.AFTER))
     public void onUpdateMovementInput(CallbackInfo ci) {
         boolean isCrawling = ((IPlayerResizeable) this).getPose() == Pose.SWIMMING && !this.isInWater();
 
@@ -292,7 +296,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
 
         this.isCrouching = this.isCrouching(!((IPlayerResizeable) this).isPoseClear(Pose.STANDING));
         // handle sprinting behaviour DEFENSIVELY!!!
-        if (!BETTER_SPRINTING_LOADED ) { //&& !inWater
+        if (!BETTER_SPRINTING_LOADED) { // && !inWater
             if (this.isSprinting() != this.movementStorage.isSprinting) {
                 this.setSprinting(this.movementStorage.isSprinting);
             }
@@ -301,7 +305,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
                 this.setSprinting(this.movementStorage.isSprinting);
             }
         }
-        if (!BETTER_SPRINTING_LOADED ) {
+        if (!BETTER_SPRINTING_LOADED) {
             boolean isSaturated = (float) this.getFoodStats()
                 .getFoodLevel() > 6.0F || this.capabilities.allowFlying;
 

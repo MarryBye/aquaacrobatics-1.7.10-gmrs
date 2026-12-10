@@ -1,10 +1,9 @@
 package com.marrybye.aquaacrobatics.proxy;
 
-import com.marrybye.aquaacrobatics.entity.player.IPlayerResizeable;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.living.LivingEvent;
 
+import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
 import com.marrybye.aquaacrobatics.AquaAcrobatics;
 import com.marrybye.aquaacrobatics.biome.BiomeWaterFogColors;
 import com.marrybye.aquaacrobatics.config.ConfigHandler;
@@ -12,12 +11,11 @@ import com.marrybye.aquaacrobatics.handler.CommonHandler;
 import com.marrybye.aquaacrobatics.integration.IntegrationManager;
 import com.marrybye.aquaacrobatics.integration.hats.HatsIntegration;
 import com.marrybye.aquaacrobatics.network.NetworkHandler;
-import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 @EventBusSubscriber
 public class CommonProxy {
@@ -53,6 +51,7 @@ public class CommonProxy {
     }
 
     public class CrawlHandler {
+
         @SubscribeEvent
         public void onPlayerJump(LivingEvent.LivingJumpEvent event) {
             // Cancel crawl if they jump is not needed since we want to disable jump while crawling at movement level.

@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.marrybye.aquaacrobatics.util.math.MathHelperNew;
 import com.marrybye.aquaacrobatics.entity.Pose;
 import com.marrybye.aquaacrobatics.entity.player.IPlayerResizeable;
+import com.marrybye.aquaacrobatics.util.math.MathHelperNew;
 
 @SuppressWarnings("unused")
 @Mixin(EntityRenderer.class)
@@ -54,9 +54,12 @@ public abstract class EntityRendererMixin {
         Pose pose = resizeable.getPose();
 
         // Если мы в кастомной позиции (лежим, летим на элитрах или используем новый шифт в 1.5 блока)
-        boolean customCamera = pose == Pose.SWIMMING || pose == Pose.FALL_FLYING || pose == Pose.SPIN_ATTACK || (pose == Pose.CROUCHING && resizeable.isResizingAllowed());
+        boolean customCamera = pose == Pose.SWIMMING || pose == Pose.FALL_FLYING
+            || pose == Pose.SPIN_ATTACK
+            || (pose == Pose.CROUCHING && resizeable.isResizingAllowed());
 
-        // Когда кастомная камера, мы направляем оффсет в 0, так как реальная позиция камеры уже скорректирована в yOffset
+        // Когда кастомная камера, мы направляем оффсет в 0, так как реальная позиция камеры уже скорректирована в
+        // yOffset
         float target = customCamera ? 0F : eyeHeightArg;
         this.entityEyeHeight = target;
 

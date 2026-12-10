@@ -1,10 +1,10 @@
 package com.marrybye.aquaacrobatics.config;
 
+import com.gtnewhorizon.gtnhlib.config.Config;
+import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
 import com.marrybye.aquaacrobatics.AquaAcrobatics;
 import com.marrybye.aquaacrobatics.biome.BiomeWaterFogColors;
 import com.marrybye.aquaacrobatics.client.handler.FogHandler;
-import com.gtnewhorizon.gtnhlib.config.Config;
-import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
 
 import cpw.mods.fml.client.event.ConfigChangedEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -74,7 +74,7 @@ public class ConfigHandler {
         @Config.Comment("Allow climbing vines and climbing by pressing jump.")
         public static boolean newClimbingBehavior = false;
 
-        //why is all of this shit errored what the fuck is a spotless java, why WHY
+        // why is all of this shit errored what the fuck is a spotless java, why WHY
         @Config.Name("Effects While Crawling")
         @Config.Comment("Apply slowness and mining fatigue while crawling.")
         public static boolean effectsWhileCrawling = true;

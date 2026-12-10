@@ -5,6 +5,8 @@ import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.gtnewhorizon.gtnhlib.config.ConfigException;
+import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 import com.marrybye.aquaacrobatics.client.handler.AirMeterHandler;
 import com.marrybye.aquaacrobatics.client.handler.FogHandler;
 import com.marrybye.aquaacrobatics.config.ConfigHandler;
@@ -13,8 +15,6 @@ import com.marrybye.aquaacrobatics.network.NetworkHandler;
 import com.marrybye.aquaacrobatics.network.message.PacketSendKey;
 import com.marrybye.aquaacrobatics.optifine.OptifineHelper;
 import com.marrybye.aquaacrobatics.util.Keybindings;
-import com.gtnewhorizon.gtnhlib.config.ConfigException;
-import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -37,6 +37,8 @@ public class ClientProxy extends CommonProxy {
             throw new RuntimeException(e);
         }
         super.onPreInit(event);
+        com.marrybye.configui.api.ConfigUiRegistry
+            .register(new com.marrybye.aquaacrobatics.client.AquaConfigProvider());
         MinecraftForge.EVENT_BUS.register(new AirMeterHandler());
         MinecraftForge.EVENT_BUS.register(new FogHandler());
         MinecraftForge.EVENT_BUS.register(this);
@@ -71,13 +73,15 @@ public class ClientProxy extends CommonProxy {
                 if (player != null) {
                     if (isCrawlKeyDown) {
                         if (player.canForceCrawling()) {
-                            NetworkHandler.INSTANCE.sendToServer(new PacketSendKey(PacketSendKey.KeybindPacket.START_CRAWLING));
+                            NetworkHandler.INSTANCE
+                                .sendToServer(new PacketSendKey(PacketSendKey.KeybindPacket.START_CRAWLING));
                         } else {
-                            ((EntityPlayerSP) player)
-                                .addChatMessage(new ChatComponentTranslation("chat.aquaacrobatics.cannot_toggle_crawling"));
+                            ((EntityPlayerSP) player).addChatMessage(
+                                new ChatComponentTranslation("chat.aquaacrobatics.cannot_toggle_crawling"));
                         }
                     } else {
-                        NetworkHandler.INSTANCE.sendToServer(new PacketSendKey(PacketSendKey.KeybindPacket.STOP_CRAWLING));
+                        NetworkHandler.INSTANCE
+                            .sendToServer(new PacketSendKey(PacketSendKey.KeybindPacket.STOP_CRAWLING));
                     }
                 }
             }
