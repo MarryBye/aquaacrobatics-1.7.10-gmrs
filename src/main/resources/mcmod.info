@@ -7,7 +7,7 @@
   "url": "https://github.com/MarryBye/AquaAcrobatics-1.7.10-GMRS",
   "authorList": ["embeddedt", "MarryBye"],
   "credits": "Backport of Aqua Acrobatics by Fuzs.",
-  "requiredMods": ["gtnhlib", "hodgepodge", "angelica", "lwjgl3ify"],
-  "dependencies": ["NotEnoughItems", "etfuturum", "appliedenergistics2", "GalacticraftCore", "Hats", "Morph", "configui"],
+  "requiredMods": ["gtnhlib", "hodgepodge", "angelica", "lwjgl3ify", "configui"],
+  "dependencies": ["NotEnoughItems", "etfuturum", "appliedenergistics2", "GalacticraftCore", "Hats", "Morph"],
   "useDependencyInformation": false
 }]
