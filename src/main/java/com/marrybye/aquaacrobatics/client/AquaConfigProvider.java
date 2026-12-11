@@ -188,6 +188,5 @@ public class AquaConfigProvider implements ConfigScreenProvider {
             true);
 
         builder.onSave(() -> ConfigurationManager.save(ConfigHandler.class));
-        builder.onReset(() -> ConfigurationManager.save(ConfigHandler.class));
     }
 }
