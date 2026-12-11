@@ -15,7 +15,8 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
     modid = AquaAcrobatics.MODID,
     name = AquaAcrobatics.NAME,
     version = AquaAcrobatics.VERSION,
-    dependencies = "required-after:unimixins@[0.3.2,);" + "required-after:gtnhlib@[0.12.17,);",
+    dependencies = "required-after:unimixins@[0.3.2,);" + "required-after:gtnhlib@[0.12.17,);"
+        + "required-after:configui",
     guiFactory = "com.marrybye.aquaacrobatics.client.AquaGuiFactory",
     acceptedMinecraftVersions = "[1.7.10]",
     acceptableRemoteVersions = "*")
