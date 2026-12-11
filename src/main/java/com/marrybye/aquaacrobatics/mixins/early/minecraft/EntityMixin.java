@@ -2,6 +2,7 @@ package com.marrybye.aquaacrobatics.mixins.early.minecraft;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockVine;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -10,6 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -35,6 +37,18 @@ public abstract class EntityMixin implements IBubbleColumnInteractable {
     @Shadow
     public World worldObj;
 
+    @Shadow
+    public double posX;
+
+    @Shadow
+    public double posY;
+
+    @Shadow
+    public double posZ;
+
+    @Shadow
+    public abstract float getEyeHeight();
+
     @Redirect(method = "moveEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;isSneaking()Z"))
     public boolean isSneaking(Entity entity) {
 
@@ -56,6 +70,19 @@ public abstract class EntityMixin implements IBubbleColumnInteractable {
         return (this instanceof IPlayerResizeable && ((IPlayerResizeable) this).getPose() == Pose.SWIMMING)
             ? -0.2500000059604645D
             : original;
+    }
+
+    @Inject(method = "isInsideOfMaterial", require = 0, at = @At("HEAD"), cancellable = true)
+    private void aqua$insideWaterlogged(Material material,
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+        if (material == Material.water) {
+            int x = net.minecraft.util.MathHelper.floor_double(posX);
+            int y = net.minecraft.util.MathHelper.floor_double(posY + getEyeHeight());
+            int z = net.minecraft.util.MathHelper.floor_double(posZ);
+            if (com.marrybye.aquaacrobatics.common.fluid.FluidlogManager.isWaterlogged(worldObj, x, y, z)) {
+                cir.setReturnValue(true);
+            }
+        }
     }
 
     @Override

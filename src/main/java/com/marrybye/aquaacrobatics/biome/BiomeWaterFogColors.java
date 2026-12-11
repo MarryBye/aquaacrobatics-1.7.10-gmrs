@@ -19,6 +19,16 @@ public abstract class BiomeWaterFogColors {
     private static final HashMap<ResourceLocation, Integer> baseColorMap = new HashMap<>();
     // spotless:off
     private static final String[] DEFAULT_COLORS = {
+        "minecraft:ocean,0x3F76E4,0x050533",
+        "minecraft:deep_ocean,0x3F76E4,0x050533",
+        "minecraft:warm_ocean,0x43D5EE,0x061A1A",
+        "minecraft:deep_warm_ocean,0x43D5EE,0x061A1A",
+        "minecraft:lukewarm_ocean,0x45ADF2,0x061A33",
+        "minecraft:deep_lukewarm_ocean,0x45ADF2,0x061A33",
+        "minecraft:cold_ocean,0x3D57D6,0x051033",
+        "minecraft:deep_cold_ocean,0x3D57D6,0x051033",
+        "minecraft:frozen_ocean,0x3938C9,0x040A2A",
+        "minecraft:deep_frozen_ocean,0x3938C9,0x040A2A",
         "minecraft:mutated_swampland,6388580,2302743",
         "minecraft:swampland,6388580,2302743",
         "minecraft:frozen_river,3750089,",
@@ -121,19 +131,22 @@ public abstract class BiomeWaterFogColors {
         }
     }
 
+    private static ResourceLocation locationFor(BiomeGenBase biome) {
+        String name = biome.biomeName == null ? "ocean"
+            : biome.biomeName.toLowerCase(java.util.Locale.ROOT)
+                .replace(' ', '_');
+        return new ResourceLocation("minecraft", name);
+    }
+
     public static int getWaterFogColorForBiome(BiomeGenBase biome) {
-        ResourceLocation location = new ResourceLocation(biome.biomeName);
-        if (location == null) return DEFAULT_WATER_FOG_COLOR;
+        ResourceLocation location = locationFor(biome);
         Integer color = fogColorMap.get(location);
         if (color != null) return color;
         return DEFAULT_WATER_FOG_COLOR;
     }
 
     public static int getWaterColorForBiome(BiomeGenBase biome, int oldColor) {
-        ResourceLocation location = new ResourceLocation(biome.biomeName);
-        if (location == null) {
-            return DEFAULT_WATER_COLOR;
-        }
+        ResourceLocation location = locationFor(biome);
         Integer color = baseColorMap.get(location);
         if (color != null) {
             return color;

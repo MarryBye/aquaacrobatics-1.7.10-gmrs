@@ -25,11 +25,15 @@ public enum Mixins {
             "minecraft.EntityLivingBaseMixin",
             "minecraft.EntityThrowableMixin",
             "minecraft.BiomeMixin",
+            "minecraft.GenLayerMixin",
             "minecraft.BlockLiquidMixin",
-            // "minecraft.BlockMagmaMixin",
+            "minecraft.BlockDynamicLiquidMixin",
+            "minecraft.BlockFarmlandMixin",
+            "minecraft.ItemBucketMixin",
+            "minecraft.WorldMixin",
             "minecraft.BlockMyceliumMixin",
-            // "minecraft.BlockSoulSandMixin",
             "minecraft.accessor.FluidAccessor",
+            "minecraft.accessor.ItemInvoker",
             "minecraft.accessor.IEventBusAccessor")),
     Vanilla_CLIENT(new Builder(" Vanilla").addTargetedMod(TargetedMod.VANILLA)
         .setSide(Side.CLIENT)
@@ -43,7 +47,10 @@ public enum Mixins {
             "minecraft.client.RenderBoatMixin",
             "minecraft.client.RenderPlayerMixin",
             "minecraft.client.EntityOtherPlayerMPMixin",
-            "minecraft.client.PlayerControllerMPMixin")),
+            "minecraft.client.PlayerControllerMPMixin",
+            "minecraft.client.RenderBlocksMixin",
+            "minecraft.client.ActiveRenderInfoMixin",
+            "minecraft.client.BlockLiquidClientMixin")),
 
     EntityItem(new Builder(" EntityItem").addTargetedMod(TargetedMod.VANILLA)
         .addExcludedMod(TargetedMod.ITEMPHYSIC)

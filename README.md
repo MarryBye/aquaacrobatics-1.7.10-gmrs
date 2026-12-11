@@ -1,8 +1,31 @@
 # Aqua Acrobatics
 
-Modern water movement for Minecraft 1.7.10 on the GT New Horizons stack.
+Modern water movement and ocean content for Minecraft 1.7.10 on the GT New Horizons stack.
 
 Swimming, sprint-swimming, crawling, and bubble columns behave like 1.13 and later: the player has a swimming pose, water physics and drag follow the modern values, and the water fog, colors, and air meter match the modern client. The mod is built on early mixins that are selected by the mods that are actually loaded, so AE2, Galacticraft, Et Futurum Requiem, Hats, Morph, and OptiFine integration stays optional.
+
+## Ocean content
+
+The update adds the modern ocean set to 1.7.10 world generation:
+
+- warm, lukewarm, cold, and frozen oceans with deep variants;
+- coral blocks, coral plants, and coral fans, plus sea pickles, seagrass, and kelp;
+- prismarine, dark prismarine, prismarine bricks, sea lanterns, sponges, dried kelp blocks, and magma blocks;
+- ocean monuments with guardians and elder guardians, ocean ruins, and buried treasure chests;
+- cod, salmon, tropical fish, pufferfish, drowned, guardians, tridents, nautilus shells, hearts of the sea, and conduits;
+- working bubble columns from magma blocks and soul sand.
+
+All textures and entity models are adapted from the Minecraft 26.4 assets and the original sources. Every feature has a
+server-side config option, and the in-game config screen exposes them under Ocean and Fluid Logging.
+
+## Fluid logging
+
+Supported blocks can hold water without leaving an air pocket. Chests, doors, fences, fence gates, slabs, stairs, iron
+bars, enchanting tables, lecterns from our mods, and blocks added through the config list are waterlogged by flowing
+water or by placement in water. The water is rendered inside the block, counts as water for entity movement, and
+hydrates farmland like a water source. Breaking a waterlogged block releases the water.
+
+The built-in list can be extended with registry names in the Fluid Logging category of the config screen.
 
 ## Requirements
 

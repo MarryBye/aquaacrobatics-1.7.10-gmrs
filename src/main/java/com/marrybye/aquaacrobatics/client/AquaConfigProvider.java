@@ -107,13 +107,6 @@ public class AquaConfigProvider implements ConfigScreenProvider {
         ConfigCategory water = builder.category("water", "config.aquaacrobatics.category.water", UiIcons.BUCKET_WATER);
         builder.bool(
             water,
-            "config.aquaacrobatics.seagrass",
-            "config.aquaacrobatics.seagrass.tooltip",
-            () -> ConfigHandler.blocksConfig.seagrass,
-            value -> ConfigHandler.blocksConfig.seagrass = value,
-            false);
-        builder.bool(
-            water,
             "config.aquaacrobatics.brighterWater",
             "config.aquaacrobatics.brighterWater.tooltip",
             () -> ConfigHandler.blocksConfig.brighterWater,
@@ -125,7 +118,7 @@ public class AquaConfigProvider implements ConfigScreenProvider {
             "config.aquaacrobatics.newWaterColors.tooltip",
             () -> ConfigHandler.blocksConfig.newWaterColors,
             value -> ConfigHandler.blocksConfig.newWaterColors = value,
-            false);
+            true);
         builder.bool(
             water,
             "config.aquaacrobatics.newWaterFog",
@@ -211,6 +204,122 @@ public class AquaConfigProvider implements ConfigScreenProvider {
             31,
             0,
             31);
+
+        ConfigCategory ocean = builder.category("ocean", "config.aquaacrobatics.category.ocean", UiIcons.BUCKET_WATER);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.generateOceans",
+            "config.aquaacrobatics.generateOceans.tooltip",
+            () -> ConfigHandler.oceanConfig.generateOceans,
+            value -> ConfigHandler.oceanConfig.generateOceans = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.generateCoral",
+            "config.aquaacrobatics.generateCoral.tooltip",
+            () -> ConfigHandler.oceanConfig.generateCoral,
+            value -> ConfigHandler.oceanConfig.generateCoral = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.generateKelp",
+            "config.aquaacrobatics.generateKelp.tooltip",
+            () -> ConfigHandler.oceanConfig.generateKelp,
+            value -> ConfigHandler.oceanConfig.generateKelp = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.generateSeagrass",
+            "config.aquaacrobatics.generateSeagrass.tooltip",
+            () -> ConfigHandler.oceanConfig.generateSeagrass,
+            value -> ConfigHandler.oceanConfig.generateSeagrass = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.generateMonuments",
+            "config.aquaacrobatics.generateMonuments.tooltip",
+            () -> ConfigHandler.oceanConfig.generateMonuments,
+            value -> ConfigHandler.oceanConfig.generateMonuments = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.generateBuriedTreasure",
+            "config.aquaacrobatics.generateBuriedTreasure.tooltip",
+            () -> ConfigHandler.oceanConfig.generateBuriedTreasure,
+            value -> ConfigHandler.oceanConfig.generateBuriedTreasure = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.generateOceanRuins",
+            "config.aquaacrobatics.generateOceanRuins.tooltip",
+            () -> ConfigHandler.oceanConfig.generateOceanRuins,
+            value -> ConfigHandler.oceanConfig.generateOceanRuins = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.spawnFish",
+            "config.aquaacrobatics.spawnFish.tooltip",
+            () -> ConfigHandler.oceanConfig.spawnFish,
+            value -> ConfigHandler.oceanConfig.spawnFish = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.spawnDrowned",
+            "config.aquaacrobatics.spawnDrowned.tooltip",
+            () -> ConfigHandler.oceanConfig.spawnDrowned,
+            value -> ConfigHandler.oceanConfig.spawnDrowned = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.spawnGuardians",
+            "config.aquaacrobatics.spawnGuardians.tooltip",
+            () -> ConfigHandler.oceanConfig.spawnGuardians,
+            value -> ConfigHandler.oceanConfig.spawnGuardians = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.enableTrident",
+            "config.aquaacrobatics.enableTrident.tooltip",
+            () -> ConfigHandler.oceanConfig.enableTrident,
+            value -> ConfigHandler.oceanConfig.enableTrident = value,
+            true);
+        builder.bool(
+            ocean,
+            "config.aquaacrobatics.enableConduit",
+            "config.aquaacrobatics.enableConduit.tooltip",
+            () -> ConfigHandler.oceanConfig.enableConduit,
+            value -> ConfigHandler.oceanConfig.enableConduit = value,
+            true);
+
+        ConfigCategory fluidlog = builder.category("fluidlog", "config.aquaacrobatics.category.fluidlog", UiIcons.MAP);
+        builder.bool(
+            fluidlog,
+            "config.aquaacrobatics.fluidlogEnabled",
+            "config.aquaacrobatics.fluidlogEnabled.tooltip",
+            () -> ConfigHandler.fluidlogConfig.enabled,
+            value -> ConfigHandler.fluidlogConfig.enabled = value,
+            true);
+        builder.bool(
+            fluidlog,
+            "config.aquaacrobatics.fluidlogRender",
+            "config.aquaacrobatics.fluidlogRender.tooltip",
+            () -> ConfigHandler.fluidlogConfig.renderWater,
+            value -> ConfigHandler.fluidlogConfig.renderWater = value,
+            true);
+        builder.bool(
+            fluidlog,
+            "config.aquaacrobatics.fluidlogFarms",
+            "config.aquaacrobatics.fluidlogFarms.tooltip",
+            () -> ConfigHandler.fluidlogConfig.farmlandHydration,
+            value -> ConfigHandler.fluidlogConfig.farmlandHydration = value,
+            true);
+        builder.string(
+            fluidlog,
+            "config.aquaacrobatics.fluidlogExtraBlocks",
+            "config.aquaacrobatics.fluidlogExtraBlocks.tooltip",
+            () -> join(ConfigHandler.fluidlogConfig.extraBlocks),
+            value -> ConfigHandler.fluidlogConfig.extraBlocks = split(value),
+            "");
 
         ConfigCategory integration = builder
             .category("integration", "config.aquaacrobatics.category.integration", UiIcons.HOPPER);

@@ -26,5 +26,10 @@ public class NetworkHandler {
 
     public static void registerMessages() {
         INSTANCE.registerMessage(PacketSendKey.Handler.class, PacketSendKey.class, nextID(), Side.SERVER);
+        INSTANCE.registerMessage(
+            com.marrybye.aquaacrobatics.network.message.PacketFluidlog.Handler.class,
+            com.marrybye.aquaacrobatics.network.message.PacketFluidlog.class,
+            nextID(),
+            Side.CLIENT);
     }
 }

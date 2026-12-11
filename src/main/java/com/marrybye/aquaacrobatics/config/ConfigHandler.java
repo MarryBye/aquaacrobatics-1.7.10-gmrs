@@ -40,6 +40,86 @@ public class ConfigHandler {
     @Config.Comment("Control compatibility settings for individual mods.")
     public static IntegrationConfig integrationConfig;
 
+    @SuppressWarnings("unused")
+    @Config.Name("ocean")
+    @Config.Comment("Modern ocean content, biomes, world generation and mobs.")
+    public static OceanConfig oceanConfig = new OceanConfig();
+
+    @SuppressWarnings("unused")
+    @Config.Name("fluidlog")
+    @Config.Comment("Water logging for supported blocks.")
+    public static FluidlogConfig fluidlogConfig = new FluidlogConfig();
+
+    public static class OceanConfig {
+
+        @Config.Name("Generate Modern Oceans")
+        @Config.Comment("Replace vanilla oceans with warm, lukewarm, cold and frozen oceans, including their deep variants.")
+        public boolean generateOceans = true;
+
+        @Config.Name("Generate Coral Reefs")
+        @Config.Comment("Generate coral blocks, plants and fans on warm and lukewarm ocean floors.")
+        public boolean generateCoral = true;
+
+        @Config.Name("Generate Kelp")
+        @Config.Comment("Generate kelp forests in cold, frozen and deep oceans.")
+        public boolean generateKelp = true;
+
+        @Config.Name("Generate Seagrass")
+        @Config.Comment("Generate seagrass on ocean floors.")
+        public boolean generateSeagrass = true;
+
+        @Config.Name("Generate Ocean Monuments")
+        @Config.Comment("Generate prismarine ocean monuments with guardians in deep oceans.")
+        public boolean generateMonuments = true;
+
+        @Config.Name("Generate Buried Treasure")
+        @Config.Comment("Generate buried treasure chests with heart of the sea and nautilus shells.")
+        public boolean generateBuriedTreasure = true;
+
+        @Config.Name("Generate Ocean Ruins")
+        @Config.Comment("Generate small prismarine and gravel ocean ruins with loot chests.")
+        public boolean generateOceanRuins = true;
+
+        @Config.Name("Spawn Fish")
+        @Config.Comment("Spawn cod, salmon, tropical fish and pufferfish in ocean biomes.")
+        public boolean spawnFish = true;
+
+        @Config.Name("Spawn Drowned")
+        @Config.Comment("Spawn drowned in ocean biomes.")
+        public boolean spawnDrowned = true;
+
+        @Config.Name("Spawn Guardians")
+        @Config.Comment("Spawn guardians near ocean monuments.")
+        public boolean spawnGuardians = true;
+
+        @Config.Name("Enable Trident")
+        @Config.Comment("Enable tridents dropped by drowned and thrown by players.")
+        public boolean enableTrident = true;
+
+        @Config.Name("Enable Conduit")
+        @Config.Comment("Enable the conduit block and its prismarine frame effect.")
+        public boolean enableConduit = true;
+    }
+
+    public static class FluidlogConfig {
+
+        @Config.Name("Enable Fluid Logging")
+        @Config.Comment("Allow supported blocks to hold water without leaving an air pocket.")
+        public boolean enabled = true;
+
+        @Config.Name("Render Water In Fluid Logged Blocks")
+        @Config.Comment("Render a water surface inside waterlogged blocks.")
+        public boolean renderWater = true;
+
+        @Config.Name("Hydrate Farmland")
+        @Config.Comment("Let waterlogged blocks hydrate farmland and sugar cane like a water source.")
+        public boolean farmlandHydration = true;
+
+        @Config.Name("Supported Blocks")
+        @Config.Comment("Registry names of blocks that can be waterlogged in addition to the built-in list.")
+        public String[] extraBlocks = new String[0];
+    }
+
     public static class MovementConfig {
 
         @Config.Name("Easy Elytra Takeoff" + " (Not working)")
@@ -83,17 +163,13 @@ public class ConfigHandler {
 
     public static class BlocksConfig {
 
-        @Config.Name("Seagrass")
-        @Config.Comment("Allow seagrass to generate in the world.")
-        public static boolean seagrass = false;
-
         @Config.Name("Brighter Water")
         @Config.Comment("Make water only reduce light level by 1 per Y-level, instead of 3.")
         public static boolean brighterWater = true;
 
         @Config.Name("New Water")
         @Config.Comment("Use the new water rendering in 1.13+.")
-        public static boolean newWaterColors = false;
+        public static boolean newWaterColors = true;
 
         @Config.Name("New Water Fog")
         @Config.Comment("Use the new fog rendering in 1.13+.")
@@ -115,8 +191,8 @@ public class ConfigHandler {
         public static boolean eatingAnimation = true;
 
         @Config.Name("Bubble Columns")
-        @Config.Comment("Enable bubble columns.")
-        public static boolean bubbleColumns = false;
+        @Config.Comment("Enable bubble columns from magma blocks and soul sand.")
+        public static boolean bubbleColumns = true;
 
         @Config.Name("Custom Biome Water Colors")
         @Config.Comment("Allows overriding the water and fog colors for a biome. Specify each entry like this (without quotes) - 'modname:biome,color,fogcolor'")
@@ -180,6 +256,7 @@ public class ConfigHandler {
         // }
         BiomeWaterFogColors.recomputeColors();
         FogHandler.recomputeBlacklist();
+        com.marrybye.aquaacrobatics.common.fluid.FluidlogManager.resetExtras();
     }
 
     @SuppressWarnings("unused")

@@ -20,19 +20,42 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 public class CommonProxy {
 
     private boolean needNetworking() {
-        return ConfigHandler.MovementConfig.enableToggleCrawling;
+        return ConfigHandler.MovementConfig.enableToggleCrawling || ConfigHandler.fluidlogConfig == null
+            || ConfigHandler.fluidlogConfig.enabled;
     }
 
     public void onPreInit(FMLPreInitializationEvent event) {
+        try {
+            com.gtnewhorizon.gtnhlib.config.ConfigurationManager.registerConfig(ConfigHandler.class);
+        } catch (com.gtnewhorizon.gtnhlib.config.ConfigException e) {
+            throw new RuntimeException(e);
+        }
         IntegrationManager.loadCompat();
         if (needNetworking()) NetworkHandler.registerMessages(AquaAcrobatics.MODID);
+
+        com.marrybye.aquaacrobatics.common.block.ModBlocks.init();
+        cpw.mods.fml.common.registry.GameRegistry.registerTileEntity(
+            com.marrybye.aquaacrobatics.common.block.TileEntityConduit.class,
+            "aquaacrobatics.conduit");
+        com.marrybye.aquaacrobatics.common.item.ModItems.init();
+        com.marrybye.aquaacrobatics.common.enchantment.ModEnchantments.init();
+        com.marrybye.aquaacrobatics.common.entity.ModEntities.init();
+        com.marrybye.aquaacrobatics.common.world.AquaBiomes.init();
+        com.marrybye.aquaacrobatics.common.world.AquaWorldGenerator.init();
+        com.marrybye.aquaacrobatics.common.fluid.FluidlogManager.init();
+
         MinecraftForge.EVENT_BUS.register(new CommonHandler());
         MinecraftForge.EVENT_BUS.register(new CrawlHandler());
-
+        MinecraftForge.EVENT_BUS.register(new com.marrybye.aquaacrobatics.common.enchantment.TridentHandler());
+        com.marrybye.aquaacrobatics.common.fluid.FluidlogEventHandler fluidlogEvents = new com.marrybye.aquaacrobatics.common.fluid.FluidlogEventHandler();
+        MinecraftForge.EVENT_BUS.register(fluidlogEvents);
+        cpw.mods.fml.common.FMLCommonHandler.instance()
+            .bus()
+            .register(fluidlogEvents);
     }
 
     public void onInit(FMLInitializationEvent event) {
-
+        com.marrybye.aquaacrobatics.common.AquaRecipes.init();
     }
 
     public void onMappings() {

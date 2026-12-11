@@ -3,7 +3,7 @@
 	"modList": [{
 		"modid": "${modId}",
 		"name": "${modName}",
-		"description": "Modern water movement for Minecraft 1.7.10: swimming, crawling, bubble columns, water fog, colors, and air meter changes.",
+		"description": "Modern water movement and ocean content for Minecraft 1.7.10: swimming, crawling, coral reefs, kelp, ocean monuments, fish, drowned, guardians, tridents, bubble columns, and fluid logging.",
 		"version": "${modVersion}",
 		"mcversion": "${minecraftVersion}",
 		"url": "https://github.com/MarryBye/AquaAcrobatics-1.7.10-GMRS",

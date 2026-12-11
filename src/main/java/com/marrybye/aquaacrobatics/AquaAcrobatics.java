@@ -26,6 +26,12 @@ public class AquaAcrobatics {
     public static final String VERSION = Tags.VERSION;
     public static final Logger LOGGER = LogManager.getLogger(NAME);
 
+    public static AquaAcrobatics instance;
+
+    public AquaAcrobatics() {
+        instance = this;
+    }
+
     private static final String CLIENT_PROXY = "com.marrybye." + MODID + ".ClientProxy";
     private static final String COMMON_PROXY = "com.marrybye." + MODID + ".CommonProxy";
 

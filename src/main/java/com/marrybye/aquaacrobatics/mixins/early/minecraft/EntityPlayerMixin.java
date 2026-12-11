@@ -21,6 +21,7 @@ import net.minecraftforge.fluids.IFluidBlock;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -592,7 +593,6 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
             // if (this.isServerWorld() || this.canPassengerSteer()) {
             if (this.isClientWorld()) {
 
-                double d8 = this.posY;
                 float f5 = this.isSprinting() ? 0.9F : 0.8F;
                 float f6 = 0.02F;
                 float f7 = 1; // (float) EnchantmentHelper.getDepthStriderModifier(this);
@@ -623,10 +623,16 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
                 this.motionY *= 0.8;
                 this.motionZ *= f5;
                 this.applyGravity();
-                if (this.isCollidedHorizontally && this.isOffsetPositionInLiquid(
-                    this.motionX,
-                    this.motionY + 0.6000000238418579D - this.posY + d8,
-                    this.motionZ)) {
+                // Java Edition lets the player hop out of water by pressing against a ledge. Check the head space
+                // instead of the whole offset box: the old box still contained water at the surface and never
+                // triggered for a player standing on the bottom at the waterline.
+                if (this.isCollidedHorizontally && this.aqua$isInRealWater()
+                    && this.worldObj
+                        .getBlock(
+                            MathHelper.floor_double(this.posX),
+                            MathHelper.floor_double(this.posY + this.height - 0.05D),
+                            MathHelper.floor_double(this.posZ))
+                        .getMaterial() != Material.water) {
 
                     this.motionY = 0.3;
                 }
@@ -650,8 +656,17 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
         callbackInfo.cancel();
     }
 
-    public void applyGravity() {
+    @Unique
+    private boolean aqua$isInRealWater() {
+        return this.worldObj
+            .getBlock(
+                MathHelper.floor_double(this.posX),
+                MathHelper.floor_double(this.posY + 0.4D),
+                MathHelper.floor_double(this.posZ))
+            .getMaterial() == Material.water;
+    }
 
+    public void applyGravity() {
         // if (!this.hasNoGravity() && !this.isSprinting()) {
         if (!this.isSprinting()) {
 
