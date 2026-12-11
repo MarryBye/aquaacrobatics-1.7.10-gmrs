@@ -8,6 +8,8 @@ import java.io.OutputStream;
 
 import net.minecraft.client.Minecraft;
 
+import com.marrybye.aquaacrobatics.AquaAcrobatics;
+
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -29,13 +31,12 @@ public class WaterResourcePackInstaller {
         if (!packDir.exists()) {
             try {
                 copyPackFromJar(packDir);
-                System.out.println("[AquaAcrobatics] Resource pack installed: " + packDir.getAbsolutePath());
+                AquaAcrobatics.LOGGER.info("Resource pack installed: {}", packDir.getAbsolutePath());
             } catch (IOException e) {
-                System.err.println("[AquaAcrobatics] Failed to extract resource pack:");
-                e.printStackTrace();
+                AquaAcrobatics.LOGGER.error("Failed to extract resource pack", e);
             }
         } else {
-            System.out.println("[AquaAcrobatics] Resource pack already exists: " + packDir.getAbsolutePath());
+            AquaAcrobatics.LOGGER.info("Resource pack already exists: {}", packDir.getAbsolutePath());
         }
     }
 
@@ -52,7 +53,7 @@ public class WaterResourcePackInstaller {
 
             InputStream in = WaterResourcePackInstaller.class.getResourceAsStream(sourcePath);
             if (in == null) {
-                System.err.println("Missing resource in JAR: " + sourcePath);
+                AquaAcrobatics.LOGGER.error("Missing resource in JAR: {}", sourcePath);
                 continue;
             }
 
