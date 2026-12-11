@@ -1,7 +1,12 @@
 package com.marrybye.aquaacrobatics.client;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 import com.marrybye.aquaacrobatics.AquaAcrobatics;
+import com.marrybye.aquaacrobatics.biome.BiomeWaterFogColors;
+import com.marrybye.aquaacrobatics.client.handler.FogHandler;
 import com.marrybye.aquaacrobatics.config.ConfigHandler;
 import com.marrybye.aquaacrobatics.config.ConfigHandler.PlayerBlockCollisions;
 import com.marrybye.configui.api.ConfigCategory;
@@ -158,6 +163,54 @@ public class AquaConfigProvider implements ConfigScreenProvider {
             () -> ConfigHandler.miscellaneousConfig.bubbleColumns,
             value -> ConfigHandler.miscellaneousConfig.bubbleColumns = value,
             false);
+        builder.bool(
+            misc,
+            "config.aquaacrobatics.floatingItems",
+            "config.aquaacrobatics.floatingItems.tooltip",
+            () -> ConfigHandler.miscellaneousConfig.floatingItems,
+            value -> ConfigHandler.miscellaneousConfig.floatingItems = value,
+            true);
+        builder.string(
+            misc,
+            "config.aquaacrobatics.customBiomeWaterColors",
+            "config.aquaacrobatics.customBiomeWaterColors.tooltip",
+            () -> join(ConfigHandler.miscellaneousConfig.customBiomeWaterColors),
+            value -> ConfigHandler.miscellaneousConfig.customBiomeWaterColors = split(value),
+            "");
+        builder.string(
+            misc,
+            "config.aquaacrobatics.providerFogBlacklist",
+            "config.aquaacrobatics.providerFogBlacklist.tooltip",
+            () -> join(ConfigHandler.miscellaneousConfig.providerFogBlacklist),
+            value -> ConfigHandler.miscellaneousConfig.providerFogBlacklist = split(value),
+            "thebetweenlands.common.world.WorldProviderBetweenlands");
+        builder.integer(
+            misc,
+            "config.aquaacrobatics.boatId",
+            "config.aquaacrobatics.boatId.tooltip",
+            () -> ConfigHandler.miscellaneousConfig.BoatId,
+            value -> ConfigHandler.miscellaneousConfig.BoatId = value,
+            29,
+            0,
+            31);
+        builder.integer(
+            misc,
+            "config.aquaacrobatics.poseId",
+            "config.aquaacrobatics.poseId.tooltip",
+            () -> ConfigHandler.miscellaneousConfig.poseId,
+            value -> ConfigHandler.miscellaneousConfig.poseId = value,
+            30,
+            0,
+            31);
+        builder.integer(
+            misc,
+            "config.aquaacrobatics.crawlingId",
+            "config.aquaacrobatics.crawlingId.tooltip",
+            () -> ConfigHandler.miscellaneousConfig.CrawlingId,
+            value -> ConfigHandler.miscellaneousConfig.CrawlingId = value,
+            31,
+            0,
+            31);
 
         ConfigCategory integration = builder
             .category("integration", "config.aquaacrobatics.category.integration", UiIcons.HOPPER);
@@ -190,6 +243,37 @@ public class AquaConfigProvider implements ConfigScreenProvider {
             value -> ConfigHandler.integrationConfig.efrIntegration = value,
             true);
 
-        builder.onSave(() -> ConfigurationManager.save(ConfigHandler.class));
+        builder.onSave(() -> {
+            ConfigurationManager.save(ConfigHandler.class);
+            BiomeWaterFogColors.recomputeColors();
+            FogHandler.recomputeBlacklist();
+        });
+    }
+
+    private static String join(String[] entries) {
+        if (entries == null || entries.length == 0) return "";
+        StringBuilder text = new StringBuilder();
+        for (String entry : entries) {
+            if (entry == null || entry.trim()
+                .isEmpty()) continue;
+            if (text.length() > 0) text.append("; ");
+            text.append(entry.trim());
+        }
+        return text.toString();
+    }
+
+    private static String[] split(String text) {
+        if (text == null || text.trim()
+            .isEmpty()) {
+            return new String[0];
+        }
+
+        String[] parts = text.split(";");
+        List<String> entries = new ArrayList<String>();
+        for (String part : parts) {
+            String entry = part.trim();
+            if (!entry.isEmpty()) entries.add(entry);
+        }
+        return entries.toArray(new String[0]);
     }
 }
