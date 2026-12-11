@@ -7,6 +7,7 @@ import com.marrybye.aquaacrobatics.config.ConfigHandler.PlayerBlockCollisions;
 import com.marrybye.configui.api.ConfigCategory;
 import com.marrybye.configui.api.ConfigScreenBuilder;
 import com.marrybye.configui.api.ConfigScreenProvider;
+import com.marrybye.configui.ui.UiIcons;
 
 public class AquaConfigProvider implements ConfigScreenProvider {
 
@@ -22,7 +23,7 @@ public class AquaConfigProvider implements ConfigScreenProvider {
 
     @Override
     public void build(ConfigScreenBuilder builder) {
-        ConfigCategory general = builder.category("general", "config.aquaacrobatics.category.general");
+        ConfigCategory general = builder.category("general", "config.aquaacrobatics.category.general", UiIcons.BOOK);
         builder.enumCycle(
             general,
             "config.aquaacrobatics.playerBlockCollisions",
@@ -32,7 +33,8 @@ public class AquaConfigProvider implements ConfigScreenProvider {
             PlayerBlockCollisions.APPROXIMATE,
             PlayerBlockCollisions.values());
 
-        ConfigCategory movement = builder.category("movement", "config.aquaacrobatics.category.movement");
+        ConfigCategory movement = builder
+            .category("movement", "config.aquaacrobatics.category.movement", UiIcons.FEATHER);
         builder.bool(
             movement,
             "config.aquaacrobatics.easyElytraTakeoff",
@@ -97,7 +99,7 @@ public class AquaConfigProvider implements ConfigScreenProvider {
             value -> ConfigHandler.movementConfig.effectsWhileCrawling = value,
             true);
 
-        ConfigCategory water = builder.category("water", "config.aquaacrobatics.category.water");
+        ConfigCategory water = builder.category("water", "config.aquaacrobatics.category.water", UiIcons.BUCKET_WATER);
         builder.bool(
             water,
             "config.aquaacrobatics.seagrass",
@@ -127,7 +129,7 @@ public class AquaConfigProvider implements ConfigScreenProvider {
             value -> ConfigHandler.blocksConfig.newWaterFog = value,
             true);
 
-        ConfigCategory misc = builder.category("misc", "config.aquaacrobatics.category.misc");
+        ConfigCategory misc = builder.category("misc", "config.aquaacrobatics.category.misc", UiIcons.PAPER);
         builder.bool(
             misc,
             "config.aquaacrobatics.slowAirReplenish",
@@ -157,7 +159,8 @@ public class AquaConfigProvider implements ConfigScreenProvider {
             value -> ConfigHandler.miscellaneousConfig.bubbleColumns = value,
             false);
 
-        ConfigCategory integration = builder.category("integration", "config.aquaacrobatics.category.integration");
+        ConfigCategory integration = builder
+            .category("integration", "config.aquaacrobatics.category.integration", UiIcons.HOPPER);
         builder.bool(
             integration,
             "config.aquaacrobatics.ae2Integration",
