@@ -43,10 +43,6 @@ public abstract class EntityLivingBaseMixin extends Entity {
     }
 
     private boolean aqua$isLosingAir() {
-        // if(ConfigHandler.MiscellaneousConfig.bubbleColumns
-        // && this.world.getBlockState(new BlockPos(this.posX, this.posY + (double)this.getEyeHeight(),
-        // this.posZ)).getBlock() == CommonProxy.BUBBLE_COLUMN)
-        // return false; /* pretend not to be in water */
         return this.isInsideOfMaterial(Material.water);
     }
 

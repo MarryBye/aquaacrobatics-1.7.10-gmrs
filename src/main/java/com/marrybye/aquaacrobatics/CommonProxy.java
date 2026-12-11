@@ -1,10 +1,9 @@
-package com.marrybye.aquaacrobatics.proxy;
+package com.marrybye.aquaacrobatics;
 
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
 import com.gtnewhorizon.gtnhlib.eventbus.EventBusSubscriber;
-import com.marrybye.aquaacrobatics.AquaAcrobatics;
 import com.marrybye.aquaacrobatics.biome.BiomeWaterFogColors;
 import com.marrybye.aquaacrobatics.config.ConfigHandler;
 import com.marrybye.aquaacrobatics.handler.CommonHandler;

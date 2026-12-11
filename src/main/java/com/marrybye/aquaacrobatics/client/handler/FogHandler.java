@@ -52,19 +52,6 @@ public class FogHandler {
     }
 
     // @SubscribeEvent
-    // public void registerBlockColors(ColorHandlerEvent.Block event){
-    // if(ConfigHandler.MiscellaneousConfig.bubbleColumns)
-    // event.getBlockColors().registerBlockColorHandler(new IBlockColor()
-    // {
-    // public int colorMultiplier(IBlockState state, @Nullable IBlockAccess worldIn, @Nullable BlockPos pos, int
-    // tintIndex)
-    // {
-    // return worldIn != null && pos != null ? BiomeColorHelper.getWaterColorAtPos(worldIn, pos) : -1;
-    // }
-    //
-    // }, CommonProxy.BUBBLE_COLUMN);
-    // }
-
     @SubscribeEvent
     public void onRenderFogDensity(EntityViewRenderEvent.FogDensity event) {
         Entity eventEntity = event.entity;

@@ -1,4 +1,4 @@
-package com.marrybye.aquaacrobatics.proxy;
+package com.marrybye.aquaacrobatics;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;

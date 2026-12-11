@@ -3,8 +3,6 @@ package com.marrybye.aquaacrobatics;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import com.marrybye.aquaacrobatics.proxy.CommonProxy;
-
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -28,8 +26,8 @@ public class AquaAcrobatics {
     public static final String VERSION = Tags.VERSION;
     public static final Logger LOGGER = LogManager.getLogger(NAME);
 
-    private static final String CLIENT_PROXY = "com.marrybye." + MODID + ".proxy.ClientProxy";
-    private static final String COMMON_PROXY = "com.marrybye." + MODID + ".proxy.CommonProxy";
+    private static final String CLIENT_PROXY = "com.marrybye." + MODID + ".ClientProxy";
+    private static final String COMMON_PROXY = "com.marrybye." + MODID + ".CommonProxy";
 
     @SidedProxy(clientSide = CLIENT_PROXY, serverSide = COMMON_PROXY)
     private static CommonProxy proxy;
