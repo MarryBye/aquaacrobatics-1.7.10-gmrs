@@ -1,13 +1,21 @@
-[{
-  "modid": "${modId}",
-  "name": "${modName}",
-  "description": "Modern water movement for Minecraft 1.7.10: swimming, crawling, bubble columns, water fog, colors, and air meter changes.",
-  "version": "${modVersion}",
-  "mcversion": "${minecraftVersion}",
-  "url": "https://github.com/MarryBye/AquaAcrobatics-1.7.10-GMRS",
-  "authorList": ["embeddedt", "MarryBye"],
-  "credits": "Backport of Aqua Acrobatics by Fuzs.",
-  "requiredMods": ["gtnhlib", "hodgepodge", "angelica", "lwjgl3ify", "configui"],
-  "dependencies": ["NotEnoughItems", "etfuturum", "appliedenergistics2", "GalacticraftCore", "Hats", "Morph"],
-  "useDependencyInformation": false
-}]
+{
+	"modListVersion": 2,
+	"modList": [{
+		"modid": "${modId}",
+		"name": "${modName}",
+		"description": "Modern water movement for Minecraft 1.7.10: swimming, crawling, bubble columns, water fog, colors, and air meter changes.",
+		"version": "${modVersion}",
+		"mcversion": "${minecraftVersion}",
+		"url": "https://github.com/MarryBye/AquaAcrobatics-1.7.10-GMRS",
+		"updateUrl": "",
+		"authorList": ["embeddedt", "MarryBye"],
+		"credits": "Backport of Aqua Acrobatics by Fuzs.",
+		"logoFile": "",
+		"screenshots": [],
+		"parent": "",
+		"requiredMods": ["gtnhlib", "hodgepodge", "angelica", "lwjgl3ify", "configui"],
+		"dependencies": ["NotEnoughItems", "etfuturum", "appliedenergistics2", "GalacticraftCore", "Hats", "Morph"],
+		"dependants": [],
+		"useDependencyInformation": false
+	}]
+}
